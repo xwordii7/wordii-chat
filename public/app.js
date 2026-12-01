@@ -59,10 +59,10 @@ window.wordiiAdPolicy = () => wordiiAdPolicy();
 let wordiiAdMobInit = null;
 let wordiiTestBannerShown = false;
 function wordiiNativeAdMob() {
-  return window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.AdMob : null;
+  return null; // Ads disabled in this upgrade.
 }
 function wordiiAdTestAllowed() {
-  return !!(me && uid && !me.suspended && wordiiAdPolicy().enabled &&
+  return false && !!(me && uid && !me.suspended && wordiiAdPolicy().enabled &&
     !document.querySelector('#settings')?.classList.contains('hidden') && (subKey === 'ads' || subKey === 'points') &&
     document.querySelector('#chat')?.classList.contains('hidden'));
 }

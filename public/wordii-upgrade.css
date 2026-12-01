@@ -1,0 +1,7 @@
+/* V2 palette adapted to legacy DOM; existing green theme preserved. */
+:root:not([data-theme="green"]):not([data-theme="light"]) {--bg:#080a14;--card:#13172a;--panel:#1b2037;--input:#101426;--line:#34305a;--text:#f5f3ff;--muted:#a5a8ba;--accent:#8b5cf6;--neon:#00bfff;--bar:#101426;--hdr:#101426;--bggrad:radial-gradient(ellipse at 50% 0%,#291644,#080a14 65%);}
+:root:not([data-theme="green"]):not([data-theme="light"]) .btn:not(.ghost),:root:not([data-theme="green"]):not([data-theme="light"]) .mine .bubble {background:linear-gradient(120deg,#b71879,#6940ce,#0069aa)!important;color:white!important;}
+:root:not([data-theme="green"]):not([data-theme="light"]) .bottom button.on {background:#8b5cf633!important;color:#bca7ff!important;}
+#splash {background:#080a14 url('wordii-upgrade-splash.png') center/contain no-repeat!important;}
+#splash .splash-content {opacity:0;}
+#splash .splash-footer {color:white!important;background:#080a14cc;padding:6px;border-radius:8px;}

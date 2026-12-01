@@ -798,3 +798,20 @@
 #wordiiMyProfileV2 .wmp-quick i{width:48px!important;height:48px!important;max-width:100%!important;border-radius:50%!important;box-shadow:0 0 14px #b53c7b70!important}
 #wordiiMyProfileV2 .wmp-tabs button{padding:11px 2px!important;border-radius:25px!important}
 /* END WORDII MY PROFILE V10 */
+
+/* WORDII IQ PROFILE THEME */
+#wordiiMyProfileV2 {
+  background:#080a14;
+}
+#wordiiMyProfileV2 .wmp-head {
+  background:#101023;
+}
+#wordiiMyProfileV2 .wmp-actions button:first-child,
+#wordiiMyProfileV2 .wmp-tabs button.active {
+  background:linear-gradient(135deg,#ec4899,#7c3aed,#2563eb);
+  border-color:#a78bfa;
+}
+#wordiiMyProfileV2 .wmp-quick i {
+  background:#19152e;
+  border-color:#514078;
+}
