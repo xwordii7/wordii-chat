@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mobile Recovery - Wordii Chat</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080A14;
+  color:white;
+  font-family:Arial,sans-serif;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+main{width:100%;max-width:420px}
+.logo{
+  display:block;
+  width:76px;
+  margin:0 auto 24px;
+}
+h1{text-align:center;font-size:26px}
+p{color:#A1A1B5;line-height:1.6}
+label{display:block;margin:24px 0 10px}
+input{
+  width:100%;
+  padding:17px;
+  background:#191622;
+  border:1px solid #594075;
+  border-radius:12px;
+  color:white;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:16px;
+  margin-top:20px;
+  background:linear-gradient(135deg,#FF1493,#8B5CF6);
+  color:white;
+  border:0;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+}
+button:disabled{opacity:.45}
+.notice{
+  background:#191622;
+  border:1px solid #30263E;
+  padding:16px;
+  border-radius:12px;
+  margin-top:24px;
+  font-size:13px;
+}
+a{color:#C084FC;text-decoration:none}
+</style>
+<link rel="stylesheet" href="../../css/recovery-otp.css">
+<link rel="stylesheet" href="/css/android-safe-area.css">
+</head>
+<body>
+
+<main>
+
+<img class="logo"
+src="../../assets/logo/wordii-logo.png"
+alt="Wordii Chat">
+
+<h1>Recover your account</h1>
+
+<p>Enter the mobile number already linked to your Wordii Chat account.</p>
+
+<form id="mobileRecoveryForm">
+
+<label for="recoveryPhone">
+Registered mobile number
+</label>
+
+<input
+id="recoveryPhone"
+type="tel"
+autocomplete="tel"
+placeholder="+91 98765 XXXXX"
+maxlength="20"
+required>
+
+<div id="recoveryRecaptcha"></div>
+
+<button id="sendMobileCode"
+type="submit" disabled>
+Send verification code
+</button>
+
+</form>
+
+<section id="mobileVerifyPanel" hidden>
+
+<h2>Verify mobile number</h2>
+
+<p>Enter the verification code sent to your registered mobile number.</p>
+
+<div id="mobileRecoveryOTP"></div>
+
+<button id="verifyMobileCode" disabled>
+Verify OTP
+</button>
+
+<button id="resendMobileCode" disabled>
+Resend OTP
+</button>
+
+<p id="mobileVerifyStatus" role="status"></p>
+
+</section>
+
+
+<div class="notice">
+Mobile recovery is currently unavailable.
+You can recover your account using your registered email.
+</div>
+
+<p>
+<a href="./forgot-password.html">
+Use another recovery method
+</a>
+</p>
+
+</main>
+
+<script type="module"
+src="../../js/auth/mobile-recovery-ui.js?v=608">
+</script>
+</body>
+</html>

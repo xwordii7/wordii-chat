@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html data-session-state="locked" lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wordii Chat - Stories</title>
+<link rel="stylesheet" href="../../css/status-pro.css?v=309">
+<link rel="stylesheet"
+ href="../../css/session-guard.css?v=762">
+<style>
+html[data-session-state="locked"]
+body > :not(#sessionGuard) {
+  display:none !important;
+}
+</style>
+</head>
+<body>
+
+<main id="createScreen">
+  <header class="topbar">
+    <button id="back" data-icon="close" aria-label="Close"></button>
+    <strong>Add to story</strong>
+  </header>
+
+  <div class="shortcuts">
+    <button data-mode="camera">
+      <i data-icon="camera"></i>Camera
+    </button>
+    <button data-mode="text">
+      <i data-icon="text"></i>Create
+    </button>
+    <button data-tool="music">
+      <i data-icon="music"></i>Music
+    </button>
+    <button data-tool="layout">
+      <i data-icon="layout"></i>Layout
+    </button>
+  </div>
+
+  <h3>Choose media</h3>
+
+  <div class="gallery">
+    <button data-mode="photo">
+      <i data-icon="image"></i>
+      <strong>Photos</strong>
+      <small>Open gallery</small>
+    </button>
+
+    <button data-mode="video">
+      <i data-icon="video"></i>
+      <strong>Videos</strong>
+      <small>Select video</small>
+    </button>
+  </div>
+</main>
+
+<section id="editor" hidden>
+
+  <div id="storyCanvas">
+    <div id="mediaLayer"></div>
+    <div id="overlayLayer"></div>
+
+    <button id="editorClose" class="editor-close"
+      data-icon="close" aria-label="Close editor"></button>
+
+    <div class="toolbar">
+      <button data-tool="text" data-icon="text" aria-label="Text"></button>
+      <button data-tool="sticker" data-icon="sticker" aria-label="Stickers"></button>
+      <button data-tool="music" data-icon="music" aria-label="Music"></button>
+      <button data-tool="draw" data-icon="draw" aria-label="Draw"></button>
+      <button data-tool="effects" data-icon="effects" aria-label="Effects"></button>
+      <button data-tool="layout" data-icon="layout" aria-label="Layout"></button>
+      <button data-tool="crop" data-icon="crop" aria-label="Crop"></button>
+      <button data-tool="save" data-icon="download" aria-label="Save"></button>
+    </div>
+  </div>
+
+  <div class="publish-bar">
+    <button id="audience">
+      <i data-icon="user"></i>Only me
+    </button>
+
+    <button id="friends">
+      <i data-icon="star"></i>Close friends
+    </button>
+
+    <button id="publish" data-icon="arrow"
+      aria-label="Preview story"></button>
+  </div>
+</section>
+
+<div id="notice" role="status" hidden></div>
+<input id="mediaInput" type="file" hidden>
+
+
+<script type="module"
+ src="../../js/protected/status-bootstrap.js?v=762">
+</script>
+</body>
+</html>

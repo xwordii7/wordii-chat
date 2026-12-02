@@ -1,0 +1,68 @@
+html[data-session-state="locked"] {
+  overflow:hidden;
+}
+
+html[data-session-state="locked"] body > :not(#sessionGuard) {
+  display:none !important;
+}
+
+#sessionGuard {
+  position:fixed;
+  inset:0;
+  z-index:2147483647;
+  background:#080A14;
+  color:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  font-family:system-ui,sans-serif;
+}
+
+#sessionGuard[hidden] {
+  display:none !important;
+}
+
+.session-guard-card {
+  width:100%;
+  max-width:340px;
+  text-align:center;
+}
+
+.session-guard-logo {
+  width:76px;
+  height:76px;
+  object-fit:contain;
+  border-radius:22px;
+  margin-bottom:18px;
+}
+
+.session-guard-title {
+  font-size:24px;
+  font-weight:800;
+  margin:10px 0;
+}
+
+.session-guard-message {
+  color:#A1A1AA;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.session-guard-button {
+  display:block;
+  width:100%;
+  border:0;
+  border-radius:14px;
+  padding:15px;
+  margin-top:20px;
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  background:linear-gradient(
+    110deg,
+    #FF1493,
+    #8B5CF6,
+    #00BFFF
+  );
+}

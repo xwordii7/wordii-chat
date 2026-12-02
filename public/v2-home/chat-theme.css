@@ -1,0 +1,68 @@
+#chat #msgs {
+  background-color: #100e1c;
+  background-image:
+    radial-gradient(ellipse at 15% 20%,#8b5cf625,transparent 50%),
+    radial-gradient(ellipse at 85% 75%,#ec489925,transparent 50%),
+    radial-gradient(ellipse at 90% 10%,#3987ff20,transparent 45%);
+}
+
+#chat #composer {
+  background: #191525;
+  border-top: 1px solid #8b5cf655;
+}
+
+#chat #msgInput {
+  background: #282138;
+  color: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #8b5cf655;
+}
+
+#chat #msgInput::placeholder {
+  color: #b4acc7;
+}
+
+#chat #composer .send {
+  background: linear-gradient(
+    135deg,#ec4899,#8b5cf6,#3987ff
+  );
+  color: white;
+  border-radius: 50%;
+}
+
+
+/* WORDII V2 MESSAGE BUBBLES */
+
+#chat #msgs .msg.mine {
+  background: linear-gradient(
+    135deg,#a83291,#6544c5,#285fc4
+  );
+  color: #ffffff;
+  border-radius: 19px 19px 5px 19px;
+  border: 1px solid #ffffff18;
+  box-shadow: 0 3px 12px #0002;
+}
+
+#chat #msgs .msg.theirs {
+  background: #242035;
+  color: #ffffff;
+  border: 1px solid #8b5cf633;
+  border-radius: 19px 19px 19px 5px;
+}
+
+#chat .wd-reply-quote {
+  background: #0003;
+  border-left: 3px solid #ec4899;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+#chat #wordiiReplyPreview {
+  background: #242035;
+  color: #ffffff;
+  border-left: 3px solid #ec4899;
+  border-radius: 10px;
+  padding: 10px;
+}

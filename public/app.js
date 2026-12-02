@@ -1,3 +1,5 @@
+import { openForgotPassword } from "./v2-security/forgot-password.js";
+import { openPasswordSettings } from "./v2-security/password-ui.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, setPersistence, browserLocalPersistence, signInAnonymously, onAuthStateChanged, linkWithCredential, EmailAuthProvider, signInWithEmailAndPassword, signOut, sendEmailVerification, sendPasswordResetEmail, verifyBeforeUpdateEmail, PhoneAuthProvider, RecaptchaVerifier } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, runTransaction, getCountFromServer, setDoc, updateDoc, deleteDoc, writeBatch, increment, collection, query, where, orderBy, limit, startAfter, onSnapshot, addDoc, serverTimestamp, Timestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -85,7 +87,7 @@ async function wordiiShowTestBanner() {
   if (!wordiiAdTestAllowed()) throw new Error('Ads are disabled for this account or screen.');
   const sdk = await wordiiInitTestAds();
   if (!wordiiAdTestAllowed()) return;
-  await sdk.showBanner({ adId: WORDII_AD_IDS.banner, isTesting: false, position: 'BOTTOM_CENTER' });
+  /* Native banner disabled in V2 */
   wordiiTestBannerShown = true;
 }
 async function wordiiShowTestRewarded() {
@@ -764,7 +766,15 @@ $("#createBtn").onclick = (e) => act(async () => {
 }, e.currentTarget);
 $("#loginBtn").onclick = (e) => act(async () => {
   const v = $("#loginName").value.trim();
-  const email = EMAIL_RE.test(v) ? v.toLowerCase() : emailFor(keyFromUsername(v));
+  const password = $("#loginPw").value;
+
+  if (!v || !password) {
+    throw new Error("Enter your username or Gmail and password.");
+  }
+
+  const email = EMAIL_RE.test(v)
+    ? v.toLowerCase()
+    : emailFor(keyFromUsername(v));
   await wordiiAuthReady;
   let result;
   try {
@@ -788,13 +798,7 @@ $("#loginBtn").onclick = (e) => act(async () => {
 }, e.currentTarget);
 $("#forgotLink").onclick = (e) => {
   e.preventDefault();
-  const email = (prompt("Enter the Gmail you signed up with") || "").trim().toLowerCase();
-  if (!email) return;
-  act(async () => {
-    if (!EMAIL_RE.test(email)) throw new Error("Enter a valid Gmail address.");
-    await sendPasswordResetEmail(auth, email);
-    toast("If this Gmail has an account, a reset link was sent. Check Spam too.");
-  });
+  openForgotPassword();
 };
 // Existing admins use their saved Firebase Gmail/password, never the creation key.
 $("#adminLoginBtn").onclick = (e) => act(async () => {
@@ -934,11 +938,15 @@ const avatarHTML = (u, big) => {
 function renderChats() {
   const box = $("#chatList");
   renderStoryRail();
+  queueMicrotask(() => {
+    wordiiMountFollowedBots().catch(console.error);
+  });
+
   if (!chats.length) { box.innerHTML = `<div class="card center muted">No chats yet.<br>Open <b>Connect</b> and swap codes with a friend.</div>`; return; }
   box.innerHTML = [...chats].sort(byLast).map((c) => {
     if (c.group) return `<div class="row" data-chat="${esc(c.id)}"><div class="avwrap">${avatarHTML({ username: "@" + c.name, avatar: c.avatar })}</div><div class="grow"><b>👥 ${esc(c.name)}</b><span class="muted">${c.members.length} members</span></div>${isUnread(c) ? '<span class="dot"></span>' : ""}</div>`;
     const f = friends[c.members.find((m) => m !== uid)];
-    return `<div class="row" data-chat="${esc(c.id)}">${avWithDot(f)}<div class="grow"><b>${esc(nameOf(f))}${vb(f)}</b><span class="muted">${isOnline(f) ? '<span class="on">● Active now</span>' : esc(f?.username || "") + " · Lv " + (f?.level || 1)}</span></div>${isUnread(c) ? '<span class="dot"></span>' : ""}</div>`;
+    return `<div class="row" data-chat="${esc(c.id)}">${avWithDot(f)}<div class="grow"><b>${esc(nameOf(f))}</b><span class="muted">${isOnline(f) ? '<span class="on">● Active now</span>' : esc(f?.username || "") + " · Lv " + (f?.level || 1)}</span></div>${isUnread(c) ? '<span class="dot"></span>' : ""}</div>`;
   }).join("");
 }
 $("#chatList").addEventListener("click", (e) => { const r = e.target.closest("[data-chat]"); if (r) openChat(chats.find((c) => c.id === r.dataset.chat)); });
@@ -961,12 +969,12 @@ function renderProfile() {
       <div class="you-icons"><button class="icon" data-go="invite" aria-label="Share">🔗</button><button class="icon" data-go="edit" aria-label="Edit">✏️</button></div>
       <div class="bio-bubble" data-go="edit">${esc(me.bio || "Add a bio")}</div>
       <div class="you-ava">${avatarHTML(me, true)}<button class="plus" data-go="edit" aria-label="Change logo">+</button></div>
-      <div class="wd-profile-eyebrow">✦ WORDII PROFILE</div><h2>${esc(nameOf(me))}${vb(me)}</h2>
+      <div class="wd-profile-eyebrow">✦ WORDII PROFILE</div><h2>${esc(nameOf(me))}</h2>
       ${me.displayName ? `<p class="muted">${esc(me.username)}</p>` : ""}
       <button type="button" class="btn ghost" data-go="followers">👥 ${me.followersCount || 0} followers · View list</button><p class="tiny">${following.size} following</p>
     </div>
     <div class="wlist">
-      <div class="wrow" id="wordiiMyProfileOpen" role="button" tabindex="0"><div class="wi">👤</div><div><b>My Profile</b><span>View your profile, posts and badges</span></div></div>
+      <div class="wrow" id="wordiiMyProfileOpen" role="button" tabindex="0"><div class="wi">👤</div><div><b>My Profile</b><span>View your profile and posts</span></div></div>
       ${row("points", "🏆", "Points & level", `Level ${me.level || 1} · ${me.points || 0} points · 🔥 ${me.streak || 0}`)}
       ${row("edit", "👤", "Edit profile", "Name, bio, logo, banner")}
       ${row("account", "🔑", "Account", auth.currentUser?.isAnonymous ? "Add your Gmail to protect this account" : "Gmail, password, log out")}
@@ -974,8 +982,6 @@ function renderProfile() {
       ${row("chats", "💬", "Chats", "Theme, chat background")}
       ${row("notif", "🔔", "Notifications", "Message alerts on or off")}
       ${row("lang", "🌐", "App language", "English")}
-      ${row("subs", "💎", "Subscriptions", "Explore premium benefits")}
-      ${row("couple", "💞", "Couple Badge", "Partner connection · disconnect · badge status")}
       ${row("appearance", "🎨", "Appearance", "Light and dark themes")}
       ${row("ads", "📢", "Ad Preferences", "Manage ad visibility")}
       ${row("assistant", "🤖", "Wordii Assistant", "Help and app commands")}
@@ -1125,7 +1131,7 @@ function renderChatTitle() {
   $("#callBtn").classList.toggle("hidden", !!activeChat.group); $("#vidBtn").classList.toggle("hidden", !!activeChat.group);
   if (activeChat.group) { $("#chatTitle").innerHTML = `<div class="avwrap">${avatarHTML({ username: "@" + activeChat.name, avatar: activeChat.avatar })}</div><span>${esc(activeChat.name)}<br><small class="presence">${activeChat.members.length} members</small></span>`; return; }
   const f = friends[activeChat.members.find((m) => m !== uid)];
-  $("#chatTitle").innerHTML = `${avWithDot(f)}<span>${esc(nameOf(f))}${vb(f)}<br><small class="presence ${isOnline(f) ? "on" : ""}">${(me?.blockedUsers||[]).includes(f?.uid||activeChat.members.find(m=>m!==uid))?"🚫 Blocked · Unblock from chat menu":esc(presenceText(f))}</small></span>`;
+  $("#chatTitle").innerHTML = `${avWithDot(f)}<span>${esc(nameOf(f))}<br><small class="presence ${isOnline(f) ? "on" : ""}">${(me?.blockedUsers||[]).includes(f?.uid||activeChat.members.find(m=>m!==uid))?"🚫 Blocked · Unblock from chat menu":esc(presenceText(f))}</small></span>`;
 }
 // Own messages: readable for 10 s only right after you send them.
 // Received messages: readable for 10 s from the moment you first see them, then stars.
@@ -1157,7 +1163,7 @@ function renderMessages() {
   const box = $("#msgs");
   box.innerHTML = msgs.filter(m=>!wdHiddenIds().has(m.id)).map((m) => {
     const t = m.createdAt?.toDate?.().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) || "";
-    return `<div class="msg ${m.senderId === uid ? "mine" : "theirs"}" data-id="${esc(m.id)}">${m.replyTo?`<div class="wd-reply-quote">↩ ${esc(nameOf(person(msgMap[m.replyTo]?.senderId) || (msgMap[m.replyTo]?.senderId === uid ? me : null)) || "Message")} · ${esc((msgMap[m.replyTo]?.text ? (decodeMessage(msgMap[m.replyTo].text) || "Message") : msgMap[m.replyTo]?.img ? "📷 Photo" : msgMap[m.replyTo]?.videoPath ? "🎥 Video" : "Message").slice(0,90))}</div>`:""}${m.reactions && Object.keys(m.reactions).length ? `<div class="wd-reactions">${Object.values(m.reactions).map(x=>esc(x)).join(" ")}</div>` : ""}${activeChat?.group && m.senderId !== uid ? `<small class="sname">${esc(nameOf(person(m.senderId)))}${vb(person(m.senderId))}</small>` : ""}<div class="bubble ${m.img ? "imgmsg" : m.aud ? "audmsg" : m.videoPath ? "videomsg" : ""}"></div><time>${t}${m.senderId === uid && m.seenAt ? " · Seen" : ""}${m.editedAt ? " · Edited" : ""}</time></div>`;
+    return `<div class="msg ${m.senderId === uid ? "mine" : "theirs"}" data-id="${esc(m.id)}">${m.replyTo?`<div class="wd-reply-quote">↩ ${esc(nameOf(person(msgMap[m.replyTo]?.senderId) || (msgMap[m.replyTo]?.senderId === uid ? me : null)) || "Message")} · ${esc((msgMap[m.replyTo]?.text ? (decodeMessage(msgMap[m.replyTo].text) || "Message") : msgMap[m.replyTo]?.img ? "📷 Photo" : msgMap[m.replyTo]?.videoPath ? "🎥 Video" : "Message").slice(0,90))}</div>`:""}${m.reactions && Object.keys(m.reactions).length ? `<div class="wd-reactions">${Object.values(m.reactions).map(x=>esc(x)).join(" ")}</div>` : ""}${activeChat?.group && m.senderId !== uid ? `<small class="sname">${esc(nameOf(person(m.senderId)))}</small>` : ""}<div class="bubble ${m.img ? "imgmsg" : m.aud ? "audmsg" : m.videoPath ? "videomsg" : ""}"></div><time>${t}${m.senderId === uid && m.seenAt ? " · Seen" : ""}${m.editedAt ? " · Edited" : ""}</time></div>`;
   }).join("");
   tickMessages();
   wdSelectionSync();
@@ -1494,7 +1500,7 @@ function renderStatus() {
   const mine = mineAlive();
   $("#myStatusList").innerHTML = mine.map((st) => `<div class="row" data-my="${esc(st.id)}">${thumb(st)}<div class="grow"><b>${esc(ago(stTime(st)))}</b><span class="muted">Tap to view${st.close ? " · Close friends" : ""} · <span id="sc_${esc(st.id)}">${esc(statCount(st.id))}</span></span></div><button class="del" data-del="${esc(st.id)}" aria-label="Delete">🗑</button></div>`).join("");
   const g = friendGroups(), owners = Object.keys(g).sort((a, b) => stTime(g[b].at(-1)) - stTime(g[a].at(-1)));
-  $("#friendStatus").innerHTML = owners.length ? owners.map((o) => `<div class="row" data-owner="${esc(o)}">${avatarHTML(friends[o])}<div class="grow"><b>${esc(nameOf(friends[o]))}${vb(friends[o])}</b><span class="muted">${g[o].length} update${g[o].length > 1 ? "s" : ""} · ${esc(ago(stTime(g[o].at(-1))))}</span></div>›</div>`).join("")
+  $("#friendStatus").innerHTML = owners.length ? owners.map((o) => `<div class="row" data-owner="${esc(o)}">${avatarHTML(friends[o])}<div class="grow"><b>${esc(nameOf(friends[o]))}</b><span class="muted">${g[o].length} update${g[o].length > 1 ? "s" : ""} · ${esc(ago(stTime(g[o].at(-1))))}</span></div>›</div>`).join("")
     : `<div class="card center muted">No friend updates right now.</div>`;
   loadStatCounts(mine);
   renderStoryRail();
@@ -1561,7 +1567,7 @@ function drawSV() {
   const progress=document.getElementById('wordiiStatusProgress');
   if(progress){progress.replaceChildren();sv.list.forEach((_,i)=>{const bar=document.createElement('span');bar.className=i<sv.i?'done':i===sv.i?'current':'';progress.append(bar);});}
   const owner = st.ownerUid === uid ? me : friends[st.ownerUid];
-  $("#svTop").innerHTML = `${avatarHTML(owner)}<div><b>${esc(nameOf(owner))}${vb(owner)}</b><br><small>${esc(ago(stTime(st)))} · ${sv.i + 1}/${sv.list.length}</small></div>`;
+  $("#svTop").innerHTML = `${avatarHTML(owner)}<div><b>${esc(nameOf(owner))}</b><br><small>${esc(ago(stTime(st)))} · ${sv.i + 1}/${sv.list.length}</small></div>`;
   let options = document.getElementById("wordiiStatusMore");
   if (!options) { options = document.createElement("button"); options.id="wordiiStatusMore"; options.type="button"; options.textContent="⋮"; options.setAttribute("aria-label","Status options"); document.getElementById("statusView").append(options); }
   options.classList.toggle("hidden",st.ownerUid!==uid);
@@ -1803,11 +1809,11 @@ function renderInbox() {
   if ("Notification" in window && Notification.permission === "default") h += `<button id="notifBtn" class="btn sm" style="margin:6px 0">🔔 Turn on phone notifications</button>`;
   else if ("Notification" in window && Notification.permission === "denied") h += `<p class="tiny">Phone notifications are blocked. Allow them in your phone's app settings.</p>`;
   h += `<h3 class="sec">Chat requests</h3>`;
-  h += incoming.length ? incoming.map((r) => { const p = person(r.from); return `<div class="row nopoint">${avatarHTML(p)}<div class="grow"><b>${esc(nameOf(p))}${vb(p)}</b><span class="muted">${esc(r.note || "wants to chat")}</span></div><button class="btn sm" data-acc="${esc(r.id)}">Accept</button><button class="del" data-dec="${esc(r.id)}" aria-label="Decline">✕</button></div>`; }).join("") : `<p class="tiny">No requests.</p>`;
+  h += incoming.length ? incoming.map((r) => { const p = person(r.from); return `<div class="row nopoint">${avatarHTML(p)}<div class="grow"><b>${esc(nameOf(p))}</b><span class="muted">${esc(r.note || "wants to chat")}</span></div><button class="btn sm" data-acc="${esc(r.id)}">Accept</button><button class="del" data-dec="${esc(r.id)}" aria-label="Decline">✕</button></div>`; }).join("") : `<p class="tiny">No requests.</p>`;
   h += `<h3 class="sec">Sent requests</h3>`;
-  h += outgoing.length ? outgoing.map((r) => { const p = person(r.to); return `<div class="row nopoint">${avatarHTML(p)}<div class="grow"><b>${esc(nameOf(p))}${vb(p)}</b><span class="muted">Waiting for approval</span></div><button class="del" data-cancel="${esc(r.id)}" aria-label="Cancel">✕</button></div>`; }).join("") : `<p class="tiny">None.</p>`;
+  h += outgoing.length ? outgoing.map((r) => { const p = person(r.to); return `<div class="row nopoint">${avatarHTML(p)}<div class="grow"><b>${esc(nameOf(p))}</b><span class="muted">Waiting for approval</span></div><button class="del" data-cancel="${esc(r.id)}" aria-label="Cancel">✕</button></div>`; }).join("") : `<p class="tiny">None.</p>`;
   const un = chats.filter(isUnread);
-  if (un.length) h += `<h3 class="sec">New messages</h3>` + un.map((c) => { const f = c.group ? { username: "@" + c.name, displayName: c.name } : friends[c.members.find((m) => m !== uid)]; return `<div class="row" data-openchat="${esc(c.id)}">${avatarHTML(f)}<div class="grow"><b>${esc(nameOf(f))}${vb(f)}</b><span class="muted">New message</span></div><span class="dot"></span></div>`; }).join("");
+  if (un.length) h += `<h3 class="sec">New messages</h3>` + un.map((c) => { const f = c.group ? { username: "@" + c.name, displayName: c.name } : friends[c.members.find((m) => m !== uid)]; return `<div class="row" data-openchat="${esc(c.id)}">${avatarHTML(f)}<div class="grow"><b>${esc(nameOf(f))}</b><span class="muted">New message</span></div><span class="dot"></span></div>`; }).join("");
   h += `<h3 class="sec">Recent</h3>` + (notifs.length ? notifs.map((n) => `<p class="tiny">${esc(ago(n.t))} · ${esc(n.text)}</p>`).join("") : `<p class="tiny">Nothing yet.</p>`);
   el.innerHTML = h;
 }
@@ -1879,7 +1885,7 @@ function renderSearch() {
       : outgoing.some((r) => r.id === id) ? `<button class="btn sm ghost" disabled>Requested</button>`
       : incoming.some((r) => r.id === id) ? `<button class="btn sm" data-sacc="${esc(id)}">Accept</button>`
       : u.isPublic ? `<button class="btn sm" data-smsg="${esc(u.id)}">Message</button>` : `<button class="btn sm" data-sreq="${esc(u.id)}">Request</button>`;
-    return `<div class="row nopoint">${avatarHTML(u)}<div class="grow" data-sprof="${esc(u.id)}"><b>${esc(nameOf(u))}${vb(u)}</b><span class="muted">${esc(u.username)}</span></div>${btn}</div>`;
+    return `<div class="row nopoint">${avatarHTML(u)}<div class="grow" data-sprof="${esc(u.id)}"><b>${esc(nameOf(u))}</b><span class="muted">${esc(u.username)}</span></div>${btn}</div>`;
   }).join("");
 }
 $("#searchResults").addEventListener("click", (e) => {
@@ -2015,7 +2021,7 @@ async function wordiiShowFollowers(target) {
     }));
     if (!overlay.isConnected) return;
     const valid = rows.filter(Boolean);
-    list.innerHTML = valid.length ? valid.map(({id,data:u}) => `<button type="button" class="wd-follower-row" data-wdf-user="${esc(id)}"><span class="wd-follower-avatar">${avatarHTML(u)}</span><span class="wd-follower-details"><strong>${esc(nameOf(u))}${vb(u)}</strong><small>${esc(u.username || 'Wordii user')}</small></span><span class="wd-follower-chevron">›</span></button>`).join('') : '<div class="wd-followers-empty">👥<h3>No followers yet</h3><p>When someone follows this profile, they will appear here.</p></div>';
+    list.innerHTML = valid.length ? valid.map(({id,data:u}) => `<button type="button" class="wd-follower-row" data-wdf-user="${esc(id)}"><span class="wd-follower-avatar">${avatarHTML(u)}</span><span class="wd-follower-details"><strong>${esc(nameOf(u))}</strong><small>${esc(u.username || 'Wordii user')}</small></span><span class="wd-follower-chevron">›</span></button>`).join('') : '<div class="wd-followers-empty">👥<h3>No followers yet</h3><p>When someone follows this profile, they will appear here.</p></div>';
   } catch (err) { if (overlay.isConnected) list.innerHTML = '<p class="wd-followers-empty">Unable to load followers. Please try again.</p>'; throw err; }
 }
 // --- someone's profile (tap their name in a chat, or a search result) ---
@@ -2137,9 +2143,9 @@ function renderPV() {
     <div class="pv-ava">${profileAvatar}</div>
     <div class="pv-info wd-public-profile-v2">
       <div class="wd-profile-eyebrow">✦ WORDII PROFILE</div>
-      <div class="wd-pv-name-row"><h2>${esc(nameOf(u))}${vb(u)}</h2><span class="wd-pv-level wd-level-seat">${isAdminProfile ? '<img class="wd-level-character" src="/profile-v2/admin-level-character.png" alt="Xwordii sitting character">' : ''}<span>✦ Lv. ${Number(u.level) || 1}</span></span></div>
+      <div class="wd-pv-name-row"><h2>${esc(nameOf(u))}</h2><span class="wd-pv-level wd-level-seat">${isAdminProfile ? '<img class="wd-level-character" src="/profile-v2/admin-level-character.png" alt="Xwordii sitting character">' : ''}<span>✦ Lv. ${Number(u.level) || 1}</span></span></div>
       <div class="wd-pv-badges">
-        ${isAdminProfile ? '<span class="wd-admin-v2"><span class="wd-admin-crest"><img src="/profile-v2/admin-royal-crest.svg" alt="Royal W crest"></span><span>ADMIN</span></span>' : ''}
+        ${isAdminProfile ? '<img class="wordii-admin-badge profile" src="/assets/badges/admin.svg" alt="Admin" title="Wordii Chat Administrator">' : ''}
         ${u.preAdmin===true ? '<span class="wd-preadmin-v2">◆ PRE-ADMIN</span>' : ''}
         ${u.premium===true ? '<span class="wd-premium-v2">✦ PREMIUM</span>' : ''}
         ${u.verified===true ? '<span class="wd-verified-v2">✧ VERIFIED</span>' : ''}
@@ -2229,7 +2235,7 @@ async function wdPVFollowingList(target) {
     list.innerHTML=users.filter(Boolean).map(({id,u})=>`
       <button class="wd-follower-row" data-wd-user="${esc(id)}">
       <span class="wd-follower-avatar">${avatarHTML(u)}</span>
-      <span class="wd-follower-details"><strong>${esc(nameOf(u))}${vb(u)}</strong>
+      <span class="wd-follower-details"><strong>${esc(nameOf(u))}</strong>
       <small>${esc(u.username||"")}</small></span></button>`).join("")
       ||'<p class="wd-followers-empty">Not following anyone yet.</p>';
   }catch{if(sheet.isConnected)list.textContent="Could not load following.";}
@@ -2607,7 +2613,7 @@ function renderSettings(force) {
       <div class="card"><b>About you</b><p class="tiny">Your bio and banner show when people open your profile.</p>
         <textarea id="bioInput" maxlength="150" placeholder="Write a short bio">${esc(me.bio || "")}</textarea><button id="saveBio" class="btn">Save bio</button>
         <img id="wdBannerPreview" alt="Banner preview" src="${hasBanner(me) ? esc(me.banner) : (me?.admin === true ? "/profile-v2/admin-banner.jpg" : "")}" style="display:block;width:100%;max-height:175px;object-fit:cover;border-radius:12px;margin:10px 0" ${hasBanner(me) || me?.admin === true ? "" : "hidden"}><button id="bannerBtn" class="btn ghost">Change banner</button><input id="bannerInput" type="file" accept="image/*" hidden></div>`,
-    account: () => `<div class="card tiny"><b>${esc(me.username)}</b>${vb(me)}<br>${email ? `Gmail: ${esc(email)} ${u.emailVerified ? "✅ verified" : "⚠️ not verified"}` : "No Gmail added yet."}</div>
+    account: () => `<div class="card tiny"><b>${esc(me.username)}</b><br>${email ? `Gmail: ${esc(email)} ${u.emailVerified ? "✅ verified" : "⚠️ not verified"}` : "No Gmail added yet."}</div>
       ${u?.isAnonymous
         ? `<div class="card"><b>🔐 Protect your account</b><p class="tiny">Add your Gmail and a password. If you delete the app, change phone or forget your password, you can get this account back.</p>
            <input id="emInput" type="email" placeholder="Your Gmail" autocomplete="email" autocapitalize="none"><input id="pwInput" type="password" placeholder="New password (6+ characters)" autocomplete="new-password"><button id="pwBtn" class="btn">Save</button></div>`
@@ -2650,6 +2656,16 @@ function renderSettings(force) {
     admin: () => canBTP() ? `<div class="card"><b>🛡️ BTP — Badge & Trust Panel</b><p class="tiny">Search a username. Only Admin can assign Pre-Admin. Premium and Verified badges require payment approval.</p><div class="wd-badge-showcase" aria-label="Wordii role badges"><img src="wordii-badges/admin_full.png" alt="Admin role badge" loading="lazy"><img src="wordii-badges/pre_admin_full.png" alt="Pre-Admin role badge" loading="lazy"><img src="wordii-badges/premium_user_full.png" alt="Premium User role badge" loading="lazy"><img src="wordii-badges/verified_user_full.png" alt="Verified User role badge" loading="lazy"></div><input id="admSearch" placeholder="Search username" autocapitalize="none" autocomplete="off"><div id="admResults"></div></div>${me?.admin ? `<div class="card"><b>📩 Suspension appeals</b><div id="wdAppealAdminList">Loading…</div><button type="button" class="btn ghost" id="wdRefreshAppeals">Refresh appeals</button></div>` : ``}` : `<div class="card">Access denied.</div>`,
   };
   $("#settingsBody").innerHTML = (pages[subKey] || (() => ""))();
+  if (subKey === "overview") {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "wdChangePassword";
+    button.className = "wd-security-option";
+    button.textContent = "🔒 Change password";
+    button.onclick = openPasswordSettings;
+    document.getElementById("settingsBody").appendChild(button);
+  }
+
   applyWordiiWallpaper();
   if (subKey === "levelCharacter" && me?.admin === true) wdBindLevelCharacterSettings();
   if (subKey === "admin") { renderAdm(); if (me?.admin) loadSuspensionAppeals(); }
@@ -2662,7 +2678,7 @@ function renderSettings(force) {
 }
 function renderAdm() {
   const box = $("#admResults"); if (!box) return;
-  box.innerHTML = admList.length ? admList.map((u) => `<div class="row nopoint">${avatarHTML(u)}<div class="grow"><b>${esc(nameOf(u))}${vb(u)}</b><span class="muted">${esc(u.username)}</span></div><div class="btp-actions">${me?.admin===true ? `<button class="btn sm ghost" data-suspend="${esc(u.id)}">${u.suspended ? 'Unban' : 'Suspend'}</button>` : ''}${me?.admin===true && u.admin!==true && u.id!==uid ? `<button class="btn sm ghost" data-delete-request="${esc(u.id)}">🗑 Request Delete</button>` : ''}${me?.admin===true ? `<button class="btn sm ghost" data-btp="preAdmin" data-user="${esc(u.id)}">${u.preAdmin?'Remove Pre-Admin':'Pre-Admin'}</button>`:''}${canBTP() && u.admin!==true ? `<button class="btn sm ghost" data-btp="verified" data-user="${esc(u.id)}">${u.verified?'Remove Verified':'Give Verified'}</button><button class="btn sm ghost" data-btp="premium" data-user="${esc(u.id)}">${u.premium?'Remove Premium':'Give Premium'}</button>`:''}</div></div>`).join("") : `<p class="tiny">Type at least 2 letters.</p>`;
+  box.innerHTML = admList.length ? admList.map((u) => `<div class="row nopoint">${avatarHTML(u)}<div class="grow"><b>${esc(nameOf(u))}</b><span class="muted">${esc(u.username)}</span></div><div class="btp-actions">${me?.admin===true ? `<button class="btn sm ghost" data-suspend="${esc(u.id)}">${u.suspended ? 'Unban' : 'Suspend'}</button>` : ''}${me?.admin===true && u.admin!==true && u.id!==uid ? `<button class="btn sm ghost" data-delete-request="${esc(u.id)}">🗑 Request Delete</button>` : ''}${me?.admin===true ? `<button class="btn sm ghost" data-btp="preAdmin" data-user="${esc(u.id)}">${u.preAdmin?'Remove Pre-Admin':'Pre-Admin'}</button>`:''}${canBTP() && u.admin!==true ? `<button class="btn sm ghost" data-btp="verified" data-user="${esc(u.id)}">${u.verified?'Remove Verified':'Give Verified'}</button><button class="btn sm ghost" data-btp="premium" data-user="${esc(u.id)}">${u.premium?'Remove Premium':'Give Premium'}</button>`:''}</div></div>`).join("") : `<p class="tiny">Type at least 2 letters.</p>`;
 }
 async function loadSuspensionAppeals() {
   const box = $('#wdAppealAdminList');
@@ -2945,7 +2961,7 @@ async function showSeenBy(st) {
   const rows = await Promise.all(snap.docs.map(async (d) => ({ u: (await getDoc(doc(db, "users", d.id))).data(), liked: d.data().liked })));
   let p = $("#seenPanel"); if (!p) { p = document.createElement("div"); p.id = "seenPanel"; $("#statusView").append(p); }
   p.innerHTML = `<div class="inbox-head" style="padding:4px 4px 8px"><b>👁 ${rows.length} views · ❤️ ${rows.filter((r) => r.liked).length} likes</b><button class="icon" id="seenClose">✕</button></div><div class="wd-activity-tabs"><button type="button" data-activity="all">All viewers</button><button type="button" data-activity="liked">Liked ❤️</button></div>` +
-    (rows.length ? rows.map((r) => `<div class="row nopoint wd-activity-person" data-liked="${r.liked?"yes":"no"}">${avatarHTML(r.u)}<div class="grow"><b>${esc(nameOf(r.u))}${vb(r.u)}</b></div>${r.liked ? "❤️" : ""}</div>`).join("") : `<p class="tiny">No views yet.</p>`);
+    (rows.length ? rows.map((r) => `<div class="row nopoint wd-activity-person" data-liked="${r.liked?"yes":"no"}">${avatarHTML(r.u)}<div class="grow"><b>${esc(nameOf(r.u))}</b></div>${r.liked ? "❤️" : ""}</div>`).join("") : `<p class="tiny">No views yet.</p>`);
   p.classList.remove("hidden");
 }
 $("#statusView").addEventListener("click", (e) => {
@@ -3077,7 +3093,14 @@ function stAudience() {
     if (!v.length) throw new Error("Choose your close friends first.");
     out = { viewers: v, close: true };
   }
-  if (mentionIds.length) { out.mentions = [...mentionIds]; out.viewers = [...new Set([...out.viewers, ...mentionIds])]; }
+  if (mentionIds.length) {
+    const allowed = new Set(out.viewers);
+    const safeMentions = [...new Set(mentionIds)]
+      .filter(id => allowed.has(id));
+    if (safeMentions.length) {
+      out.mentions = safeMentions;
+    }
+  }
   return out;
 }
 document.addEventListener("click", (e) => {
@@ -3143,7 +3166,7 @@ async function loadDashList() {
     : query(users, orderBy("lastSeen", "desc"), limit(30));
   try {
     const rows = (await getDocs(q)).docs.map((d) => ({ id: d.id, ...d.data() }));
-    box.innerHTML = rows.length ? rows.map((u) => `<div class="row nopoint">${avWithDot(u)}<div class="grow"><b>${esc(nameOf(u))}${vb(u)}</b><span class="muted">${esc(u.username)} · Lv ${u.level || 1} · ${u.points || 0} pts · 🔥 ${u.streak || 0} · ${u.followersCount || 0} followers<br>${esc(presenceText(u) || "no activity yet")}</span></div></div>`).join("") : `<p class="tiny">Nothing yet.</p>`;
+    box.innerHTML = rows.length ? rows.map((u) => `<div class="row nopoint">${avWithDot(u)}<div class="grow"><b>${esc(nameOf(u))}</b><span class="muted">${esc(u.username)} · Lv ${u.level || 1} · ${u.points || 0} pts · 🔥 ${u.streak || 0} · ${u.followersCount || 0} followers<br>${esc(presenceText(u) || "no activity yet")}</span></div></div>`).join("") : `<p class="tiny">Nothing yet.</p>`;
   } catch (e) { box.innerHTML = `<p class="tiny">${esc(friendly(e))}</p>`; }
 }
 document.addEventListener("click", (e) => {
@@ -5037,3 +5060,208 @@ async function wd15Play(pair){const snap=await getDoc(doc(db,'coupleOrders',pair
 async function wd15Activate(pair,v){if(me?.admin!==true||v.status!=='approved'||v.badgeCode!=='WC-'+pair||!(await wd17ActivePair(pair)))throw Error('Approved active couple required.');const batch=writeBatch(db);batch.update(doc(db,'users',v.from),{coupleCode:v.badgeCode,couplePartnerUid:v.to});batch.update(doc(db,'users',v.to),{coupleCode:v.badgeCode,couplePartnerUid:v.from});await batch.commit();}
 async function wd14AdminReview(pair,status){if(me?.admin!==true)throw Error('Admin only.');const ref=doc(db,'coupleOrders',pair),order=await getDoc(ref);if(!order.exists())throw Error('Request missing.');const v=order.data();if(v.status!=='pending'&&!(status==='activate'&&v.status==='approved'))throw Error('Already reviewed.');if(status==='activate'){await wd15Activate(pair,v);toast('Couple badges synced to both profiles.');await wordiiCouplePayments();return;}if(status==='approved'){const invite=await getDoc(doc(db,'coupleInvites',pair));if(invite.data()?.status!=='accepted'||v.consent!=='accepted')throw Error('Partner has not accepted.');if(v.mode==='split'&&(!v.toUtr||!v.toProof))throw Error('Partner ₹40 proof missing.');if(!confirm('Have you independently verified '+(v.mode==='both'?'₹80':'both ₹40')+' real bank transactions?'))return;const batch=writeBatch(db);batch.update(ref,{status:'approved',badgeCode:'WC-'+pair,reviewedBy:uid,reviewedAt:serverTimestamp()});batch.update(doc(db,'users',v.from),{coupleCode:'WC-'+pair,couplePartnerUid:v.to});batch.update(doc(db,'users',v.to),{coupleCode:'WC-'+pair,couplePartnerUid:v.from});await batch.commit();}else{if(!confirm('Reject request? Refund any received funds according to your refund policy.'))return;await updateDoc(ref,{status:'rejected',reviewedBy:uid,reviewedAt:serverTimestamp()});}toast('Review saved.');await wordiiCouplePayments();}
 document.getElementById('settingsBody')?.addEventListener('click',e=>{if(subKey!=='couple')return;const btn=e.target.closest('#wdCoupleSubmit,#wdCoupleComplete,#wdCoupleConfirm,#wdCoupleLater,#wdCoupleRefresh,#wdCoupleAdminRefresh,#wd14Accept,#wd14Reject,#wd14Pay,[data-wd15-play],[data-wd14-admin],[data-wd-couple-act]');if(!btn)return;if(btn.id==='wdCoupleLater'){wd14Modal('wdCoupleModal',false);return;}btn.disabled=true;let job;try{job=btn.id==='wdCoupleSubmit'?wordiiCoupleSubmitPayment():btn.id==='wdCoupleComplete'?wordiiCoupleCompletePartner():btn.id==='wdCoupleConfirm'?wordiiCoupleConfirmPartner():btn.id==='wdCoupleRefresh'?wordiiCoupleRefresh():btn.id==='wdCoupleAdminRefresh'?wordiiCouplePayments():btn.id==='wd14Accept'?wordiiCoupleAction(window.wd14PendingPair,'accepted'):btn.id==='wd14Reject'?wordiiCoupleAction(window.wd14PendingPair,'rejected'):btn.id==='wd14Pay'?wd14PayPartner(btn.dataset.pair):btn.dataset.wd15Play?wd15Play(btn.dataset.wd15Play):btn.dataset.wd14Admin?wd14AdminReview(btn.dataset.pair,btn.dataset.wd14Admin):wordiiCoupleAction(btn.dataset.pair,btn.dataset.wdCoupleAct);}catch(e){job=Promise.reject(e);}Promise.resolve(job).catch(e=>{const msg=String(e.code||e.message||e);const err=document.getElementById('wdCoupleModalError');if(err)err.textContent=msg;toast(msg.slice(0,160));}).finally(()=>{if(btn.isConnected)btn.disabled=false;});});
+
+
+// WORDII_BOT_ACCOUNT_V4
+onAuthStateChanged(auth,user=>{
+ globalThis.wordiiBotAccountUID =
+  user && !user.isAnonymous ? user.uid : null;
+
+ document.dispatchEvent(
+  new Event("wordii-bot-account-changed")
+ );
+});
+
+
+// WORDII V2 STORY PRODUCTION BRIDGE
+
+async function wordiiPublishV2Story(blob, audience) {
+  await wordiiAuthReady;
+
+  const expectedUid = auth.currentUser?.uid;
+
+  if (!expectedUid || expectedUid !== uid ||
+      auth.currentUser.isAnonymous) {
+    throw new Error("Please sign in again.");
+  }
+
+  const { mapProductionAudience } = await import(
+    "./v2-story/js/status/production-audience.js"
+  );
+
+  const { publishProductionImage } = await import(
+    "./v2-story/js/status/production-publish.js"
+  );
+
+  if (auth.currentUser?.uid !== expectedUid ||
+      uid !== expectedUid) {
+    throw new Error("Account changed.");
+  }
+
+  const audienceFields = mapProductionAudience(
+    audience,
+    friendIds(),
+    closeIds
+  );
+
+  if (audienceFields.viewers.length > 100) {
+    throw new Error("Maximum 100 story viewers.");
+  }
+
+  return await publishProductionImage({
+    blob,
+    audienceFields,
+    expectedUid
+  });
+}
+
+
+// WORDII SMART BOTS HOME CONNECTION
+
+document.addEventListener("click", async event => {
+
+  const button = event.target.closest("#wordiiSmartBots");
+
+  if (!button) return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  const user = auth.currentUser;
+
+  if (!user || user.isAnonymous ||
+      !user.emailVerified ||
+      !me || me.suspended === true ||
+      user.uid !== uid) {
+    toast("Verified active account required.");
+    return;
+  }
+
+  const accountUid = user.uid;
+
+  const isSessionValid = () =>
+    auth.currentUser?.uid === accountUid &&
+    auth.currentUser?.emailVerified === true &&
+    uid === accountUid &&
+    !!me &&
+    me.suspended !== true;
+
+  try {
+
+    const {openSmartBots} = await import(
+      "./smart-bots/bot-ui.js?v=216"
+    );
+
+    if (!isSessionValid()) return;
+
+    openSmartBots({
+      uid: accountUid,
+      isSessionValid
+    });
+
+  } catch(error) {
+    console.error(error);
+    toast("Unable to open Smart Bots.");
+  }
+
+}, true);
+
+setInterval(() => {
+
+  const screen = document.getElementById(
+    "wdSmartBotScreen"
+  );
+
+  if (!screen) return;
+
+  const user = auth.currentUser;
+
+  if (!user || user.uid !== uid ||
+      !user.emailVerified ||
+      !me || me.suspended === true ||
+      screen.dataset.accountUid !== user.uid) {
+    screen.remove();
+  }
+
+}, 500);
+
+
+// WORDII FOLLOWED BOT LIST
+
+let wordiiBotRenderVersion = 0;
+
+async function wordiiMountFollowedBots() {
+
+  const version = ++wordiiBotRenderVersion;
+  const box = document.getElementById("chatList");
+
+  if(!box) return;
+
+  box.querySelector("#wdFollowedBots")?.remove();
+
+  const accountUid = auth.currentUser?.uid;
+
+  const valid = () =>
+    !!accountUid &&
+    auth.currentUser?.uid === accountUid &&
+    auth.currentUser?.emailVerified === true &&
+    !auth.currentUser?.isAnonymous &&
+    uid === accountUid &&
+    !!me &&
+    me.suspended !== true;
+
+  if(!valid()) return;
+
+  const {renderFollowedBots} = await import(
+    "./smart-bots/chat-list.js"
+  );
+
+  const {openSmartBots} = await import(
+    "./smart-bots/bot-ui.js?v=216"
+  );
+
+  if(!valid() || version !== wordiiBotRenderVersion) return;
+
+  const container = document.createElement("div");
+  container.id = "wdFollowedBots";
+
+  renderFollowedBots({
+    container,
+    uid:accountUid,
+    isSessionValid:valid,
+    onOpen:botId=>{
+      if(!valid()) return;
+      openSmartBots({
+        uid:accountUid,
+        isSessionValid:valid,
+        botId
+      });
+    }
+  });
+
+  if(container.childElementCount) {
+    box.prepend(container);
+  }
+}
+
+document.addEventListener("wordii-bots-changed",()=>{
+  wordiiMountFollowedBots().catch(console.error);
+});
+
+
+// WORDII_V2_ADMIN_IDENTITY
+window.wordiiVerifyV2Admin = async function(){
+ try {
+  await auth.authStateReady();
+  const user=auth.currentUser;
+  if(!user || user.isAnonymous) return false;
+  await user.reload();
+  if(!user.emailVerified) return false;
+  const token=await user.getIdTokenResult(true);
+  return auth.currentUser?.uid===user.uid
+   && token.claims.admin===true
+   && token.claims.email_verified===true;
+ } catch {
+  return false;
+ }
+};

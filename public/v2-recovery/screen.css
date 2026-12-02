@@ -1,0 +1,31 @@
+.wd-recovery{
+ position:fixed;inset:0;margin:0;
+ width:100%;max-width:none;
+ height:100dvh;max-height:none;
+ box-sizing:border-box;
+ padding:28px 24px;
+ border:0;background:#080a14;
+ color:#fff;overflow:auto;
+}
+.wd-recovery img{
+ display:block;width:90px;
+ margin:40px auto;
+}
+.wd-recovery form{
+ display:flex;flex-direction:column;
+ gap:16px;margin-top:30px;
+}
+.wd-recovery input{
+ padding:16px;background:#161728;
+ color:white;border:1px solid #38344b;
+ border-radius:14px;
+}
+.wd-recovery button{
+ padding:16px;border:0;border-radius:14px;
+ color:white;background:linear-gradient(
+  110deg,#ec4899,#7c3aed,#2563eb);
+}
+.wd-recovery .back{
+ background:transparent;padding:8px 0;
+}
+.wd-recovery p{color:#a8acc1}

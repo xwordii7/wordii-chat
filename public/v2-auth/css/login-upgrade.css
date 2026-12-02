@@ -1,0 +1,66 @@
+.login-upgrade {
+  width:100%;
+  max-width:420px;
+  margin:auto;
+}
+
+.login-upgrade input {
+  width:100%;
+  box-sizing:border-box;
+  min-height:54px;
+  background:#191622;
+  border:1px solid #392B4D;
+  border-radius:14px;
+  padding:14px;
+  color:#FFFFFF;
+  font-size:15px;
+  outline:none;
+}
+
+.login-upgrade input:focus {
+  border-color:#A855F7;
+  box-shadow:0 0 0 3px #A855F720;
+}
+
+.login-password-wrap {
+  position:relative;
+}
+
+.login-password-wrap input {
+  padding-right:75px;
+}
+
+.login-password-toggle {
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  background:transparent;
+  color:#C084FC;
+  border:0;
+  padding:8px;
+}
+
+.login-submit {
+  width:100%;
+  min-height:54px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(
+    110deg,#EC4899,#9333EA,#2563EB
+  );
+  color:white;
+  font-size:16px;
+  font-weight:700;
+}
+
+.login-submit:disabled {
+  opacity:.55;
+}
+
+.login-status {
+  color:#C4B5FD;
+  font-size:13px;
+  text-align:center;
+  min-height:20px;
+}

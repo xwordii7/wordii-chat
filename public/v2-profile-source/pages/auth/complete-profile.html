@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Complete Profile - Wordii Chat</title>
+<link rel="stylesheet" href="../../css/complete-profile.css">
+<link rel="stylesheet" href="/css/android-safe-area.css">
+</head>
+
+<body>
+
+<main class="profile-completion">
+
+  <img class="logo"
+       src="../../assets/logo/wordii-logo.png"
+       alt="Wordii Chat">
+
+  <h1>Complete your profile</h1>
+
+  <p class="subtitle">
+    Welcome to Wordii Chat V2.
+    Your existing account will be preserved.
+  </p>
+
+  <div class="account-card">
+    <span>Existing account</span>
+    <strong id="existingUsername">Checking account...</strong>
+  </div>
+
+  <form id="completionForm">
+
+    <label>First name</label>
+    <input id="firstName"
+           autocomplete="given-name"
+           maxlength="40" required>
+
+    <label>Surname (optional)</label>
+    <input id="surname"
+           autocomplete="family-name"
+           maxlength="40">
+
+    <label>Date of birth</label>
+    <input id="dob" type="date" required>
+
+    <small>Your date of birth will remain private.</small>
+
+    <label>Gender (optional)</label>
+
+    <select id="gender">
+      <option value="">Prefer not to say</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+
+    <div id="consentNotice" class="notice">
+      Age eligibility and consent verification
+      are required before account activation.
+    </div>
+
+
+    <section class="consent-section">
+
+      <h3>Terms & Privacy</h3>
+
+      <label class="consent-row">
+        <input type="checkbox"
+               id="acceptTerms" required>
+        <span>
+          I have read and accept the
+          Terms & Conditions.
+        </span>
+      </label>
+
+      <label class="consent-row">
+        <input type="checkbox"
+               id="acceptPrivacy" required>
+        <span>
+          I have read and accept the
+          Privacy Policy.
+        </span>
+      </label>
+
+      <p class="consent-help">
+        Additional parent or guardian consent
+        may be required for users under 18.
+      </p>
+
+    </section>
+
+    <button id="completeProfile" disabled>
+      Continue
+    </button>
+
+    <p id="completionStatus" role="status">
+      Profile completion is currently unavailable.
+    </p>
+
+  </form>
+
+  <a href="./login.html">Back to login</a>
+
+</main>
+
+<script type="module"
+src="../../js/auth/complete-profile.js?v=732">
+</script>
+
+</body>
+</html>

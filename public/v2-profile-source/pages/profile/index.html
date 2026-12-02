@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html data-session-state="locked" lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width,initial-scale=1">
+<title>Wordii Chat - Profile</title>
+<link rel="stylesheet"
+ href="../../css/profile-v2.css?v=352">
+
+<link rel="stylesheet"
+ href="../../css/admin-badge.css?v=385">
+<link rel="stylesheet"
+ href="../../css/profile-admin.css?v=385">
+<link rel="stylesheet"
+ href="../../css/session-guard.css?v=755">
+
+<style>
+html[data-session-state="locked"] body > :not(#sessionGuard) {
+  display:none !important;
+}
+</style>
+
+</head>
+
+
+<body>
+
+<header class="profile-header">
+  <button id="back">‹</button>
+  <strong>My Profile</strong>
+</header>
+
+<main>
+
+<section class="profile-cover">
+  <img id="banner" alt="" hidden>
+  <span class="cover-brand">WORDII</span>
+
+  <img id="avatar"
+    src="../../assets/logo/wordii-logo.png"
+    alt="Profile avatar">
+</section>
+
+<section class="profile-info">
+  <div class="profile-title">
+    <div>
+      <h2 id="displayName">Wordii User</h2>
+      <span id="username">@wordii</span>
+    </div>
+
+    <button id="editProfile">Edit profile</button>
+  </div>
+
+  <p id="bio">Chat. Connect. Express.</p>
+
+  <div id="badges"></div>
+</section>
+
+<section class="profile-stats">
+  <article><strong id="level">1</strong>
+    <small>Level</small></article>
+  <article><strong id="xp">0</strong>
+    <small>XP</small></article>
+  <article><strong id="followers">0</strong>
+    <small>Followers</small></article>
+  <article><strong id="postCount">0</strong>
+    <small>Posts</small></article>
+</section>
+
+<nav class="profile-tabs">
+  <button data-tab="overview"
+    class="active">Overview</button>
+  <button data-tab="posts">Posts</button>
+  <button data-tab="followers">Followers</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+
+<section id="profileContent"></section>
+
+<p class="preview-label">
+  Local profile preview
+</p>
+
+</main>
+
+
+
+
+
+<script type="module"
+ src="../../js/protected/profile-bootstrap.js?v=755">
+</script>
+
+</body>
+
+</html>

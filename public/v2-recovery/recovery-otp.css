@@ -1,0 +1,52 @@
+.otp-inputs {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:8px;
+  margin:30px 0;
+}
+
+.otp-inputs input {
+  width:100%;
+  min-width:0;
+  height:58px;
+  padding:0;
+  box-sizing:border-box;
+  border:1px solid #594075;
+  border-radius:12px;
+  background:#191622;
+  color:#FFFFFF;
+  font-size:25px;
+  font-weight:700;
+  text-align:center;
+  outline:none;
+}
+
+.otp-inputs input:focus {
+  border-color:#C084FC;
+  box-shadow:0 0 15px #8B5CF655;
+}
+
+.otp-inputs input.filled {
+  border-color:#00BFFF;
+}
+
+#otpMessage {
+  color:#C4B5FD;
+  font-size:13px;
+  text-align:center;
+  line-height:1.6;
+}
+
+#resendOTP {
+  display:block;
+  margin:20px auto;
+  background:transparent;
+  border:0;
+  color:#C084FC;
+  font-size:14px;
+}
+
+#resendOTP:disabled,
+#verifyOTP:disabled {
+  opacity:.45;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify Email - Wordii Chat</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080a14;color:white;
+font-family:Arial;min-height:100vh;
+display:grid;place-items:center;padding:20px
+}
+main{
+width:100%;max-width:420px;
+padding:28px;border-radius:24px;
+background:#151322;border:1px solid #49305e
+}
+h1{color:#f472b6}
+small{color:#c084fc}
+p{line-height:1.6;color:#ccc}
+button,a{
+display:block;width:100%;padding:15px;
+margin-top:12px;border:0;border-radius:12px;
+color:white;text-decoration:none;
+text-align:center;background:#292039;
+font-size:15px
+}
+#send{background:linear-gradient(110deg,#ec4899,#7c3aed)}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<main>
+<small>XWORDII IQ</small>
+<h1>Wordii Chat</h1>
+<h2>Verify your email</h2>
+<p>Verify your registered email address to continue.</p>
+<button id="send">Send verification email</button>
+<button id="check">I have verified my email</button>
+<a href="./forgot-password.html">Forgot password?</a>
+<a href="./login.html">Back to login</a>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="/js/auth/email-verification-page.js"></script>
+</body>
+</html>

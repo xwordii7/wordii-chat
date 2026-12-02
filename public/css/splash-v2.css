@@ -1,0 +1,61 @@
+#wordiiSplash {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: #080510;
+    overflow: hidden;
+    color: white;
+    font-family: Arial,sans-serif;
+    transition: opacity .35s ease;
+}
+
+#wordiiSplash .splash-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+#wordiiSplash .loading-panel {
+    position: absolute;
+    top: 69%;
+    left: 18%;
+    width: 64%;
+    text-align: center;
+}
+
+#wordiiSplash .loading-percent {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-shadow: 0 0 8px #b84aff;
+}
+
+#wordiiSplash .loading-track {
+    height: 8px;
+    border: 1px solid #c084fc;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(8,5,16,.7);
+}
+
+#wordiiSplash .loading-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,#ff1493,#8b5cf6,#00bfff
+    );
+}
+
+#wordiiSplash.finished {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #wordiiSplash {
+        transition: none;
+    }
+}

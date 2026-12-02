@@ -1,0 +1,64 @@
+.wd-bot-result{
+ display:block;width:100%;padding:16px;
+ margin:5px 0;border:1px solid #534276;
+ border-radius:12px;background:#171326;
+ color:white;text-align:left;
+}
+.wd-bot-chat{
+ position:fixed;inset:0;margin:0;
+ width:100%;max-width:none;
+ height:100dvh;max-height:none;
+ border:0;background:#0d0d19;color:white;
+ padding:0;
+}
+.wd-bot-chat[open]{
+ display:flex;flex-direction:column;
+}
+.wd-bot-chat header,.wd-bot-chat form,
+.wd-bot-commands{
+ display:flex;gap:10px;padding:12px;
+ align-items:center;background:#191629;
+}
+.wd-bot-chat button{
+ background:#713de0;color:white;
+ border:0;border-radius:12px;padding:12px;
+}
+.wd-bot-messages{
+ flex:1;overflow:auto;padding:14px;
+ display:flex;flex-direction:column;gap:10px;
+}
+.wd-bot-messages div{
+ padding:12px;border-radius:16px;
+ max-width:85%;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.wd-bot-messages .bot{
+ background:#252039;align-self:flex-start;
+}
+.wd-bot-messages .user{
+ background:#713de0;align-self:flex-end;
+}
+.wd-bot-chat input{
+ flex:1;min-width:0;padding:12px;
+ border-radius:20px;background:#252039;
+ color:white;border:0;
+}
+
+.wd-bot-commands{
+ overflow-x:auto;
+ flex-shrink:0;
+}
+.wd-bot-commands button{
+ white-space:nowrap;
+ flex-shrink:0;
+}
+.wd-bot-chat header{
+ background:linear-gradient(110deg,#251439,#14203c);
+ min-height:64px;
+}
+.wd-bot-chat header strong{
+ font-size:19px;
+}
+
+.wd-bot-chat [hidden]{display:none!important;}
+.wd-bot-commands{flex-wrap:wrap;}

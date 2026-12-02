@@ -1,0 +1,53 @@
+.recovery-screen {
+  max-width:440px;
+  margin:auto;
+}
+
+.recovery-option {
+  background:#191622;
+  border:1px solid #30263E;
+  border-radius:16px;
+  padding:18px;
+  margin:12px 0;
+}
+
+.recovery-option strong {
+  display:block;
+  font-size:15px;
+  color:#F5F3FF;
+}
+
+.recovery-option small {
+  display:block;
+  margin-top:7px;
+  color:#AFA4C4;
+  font-size:12px;
+}
+
+.recovery-option.selected {
+  border-color:#A855F7;
+  background:linear-gradient(
+    135deg,#28183D,#191622
+  );
+}
+
+.recovery-option.unavailable {
+  opacity:.55;
+}
+
+#recoveryMessage {
+  padding:12px;
+  border-radius:12px;
+  background:#241A35;
+  color:#D8B4FE;
+  font-size:13px;
+  line-height:1.6;
+}
+
+#recoveryForm {
+  margin-top:24px;
+}
+
+#recoverySubmit:disabled {
+  opacity:.5;
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#080A14">
+
+  <title>Guardian Consent | Wordii Chat</title>
+
+  <link rel="stylesheet"
+    href="../../css/guardian-consent.css?v=770">
+
+<link rel="stylesheet" href="/css/android-safe-area.css">
+</head>
+
+<body>
+
+<main class="consent-card">
+
+  <img class="brand-logo"
+    src="../../assets/logo/wordii-logo.png"
+    alt="Wordii Chat">
+
+  <div class="brand">Wordii Chat</div>
+
+  <div class="shield">
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.6">
+      <path d="M12 2 21 6v6c0 5-9 10-9 10S3 17 3 12V6Z"/>
+      <path d="m8 12 3 3 5-6"/>
+    </svg>
+  </div>
+
+  <h1>Parent or Guardian Consent</h1>
+
+  <p class="description">
+    Your parent or legal guardian must provide
+    verified consent before account activation.
+  </p>
+
+  <form id="guardianForm">
+
+    <label for="guardianEmail">
+      Parent or guardian email
+    </label>
+
+    <input
+      id="guardianEmail"
+      type="email"
+      autocomplete="off"
+      placeholder="Enter guardian email"
+      maxlength="254"
+      required
+      disabled>
+
+    <div class="privacy-card">
+
+      <h3>Your safety comes first</h3>
+
+      <p>Private profile by default</p>
+      <p>Restricted messages from strangers</p>
+      <p>Restricted calls from strangers</p>
+      <p>Personal information kept private</p>
+
+    </div>
+
+    <button id="sendConsent"
+      type="submit" disabled>
+      Request guardian consent
+    </button>
+
+    <p id="consentStatus"
+      role="status"
+      aria-live="polite">
+      Guardian verification is not available yet.
+    </p>
+
+  </form>
+
+  <a class="back-link" href="./login.html">
+    Return to login
+  </a>
+
+  <footer>
+    Wordii Chat • Account Safety
+  </footer>
+
+</main>
+
+<script type="module"
+ src="../../js/safety/guardian-ui.js?v=770">
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+.wordii-admin-badge {
+  display:inline-block;
+  width:76px;
+  height:auto;
+  vertical-align:middle;
+  margin-left:5px;
+  object-fit:contain;
+}
+
+.wordii-admin-badge.profile {
+  width:110px;
+  filter:drop-shadow(0 0 8px #ff149355);
+}
+
+.wordii-admin-avatar {
+  border:2px solid #d946ef;
+  box-shadow:
+    0 0 12px #8b5cf6,
+    0 0 22px #ff149355;
+}
+
+body[data-verified-role="admin"] #avatar {
+  border:3px solid #d946ef;
+  box-shadow:
+    0 0 12px #ff1493,
+    0 0 25px #8b5cf680;
+}
+
+body[data-verified-role="admin"] #badges {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:10px 0;
+}
+
+body[data-verified-role="admin"] #displayName {
+  color:#f5d0fe;
+}
+
+#badges:empty {
+  display:none;
+}

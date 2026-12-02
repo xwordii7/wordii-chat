@@ -1,0 +1,35 @@
+.wd-security-row{
+ display:block;width:100%;
+ padding:18px;margin:10px 0;
+ text-align:left;font-size:16px;
+ background:#181426;color:white;
+ border:1px solid #382c50;
+ border-radius:14px;
+}
+.wd-password-v2{
+ position:fixed;inset:0;margin:0;
+ width:100%;max-width:none;
+ height:100dvh;max-height:none;
+ box-sizing:border-box;
+ padding:24px;border:0;
+ background:#080a14;color:white;
+ overflow:auto;
+}
+.wd-password-v2 form{
+ display:flex;flex-direction:column;
+ gap:14px;margin-top:30px;
+}
+.wd-password-v2 input{
+ padding:16px;border-radius:14px;
+ background:#171526;color:white;
+ border:1px solid #40334f;
+}
+.wd-password-v2 button{
+ padding:16px;border:0;
+ border-radius:14px;color:white;
+ background:linear-gradient(
+  110deg,#ec4899,#7c3aed,#2563eb);
+}
+.wd-password-v2 .back{
+ background:transparent;
+}

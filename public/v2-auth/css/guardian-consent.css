@@ -1,0 +1,151 @@
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  min-height:100dvh;
+  padding:24px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #25133D,
+      #080A14 65%
+    );
+  color:#FFFFFF;
+  font-family:system-ui,sans-serif;
+}
+
+.consent-card {
+  width:100%;
+  max-width:420px;
+  text-align:center;
+}
+
+.brand-logo {
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  border-radius:18px;
+}
+
+.brand {
+  font-size:22px;
+  font-weight:800;
+  margin:8px 0 24px;
+}
+
+.shield {
+  width:80px;
+  height:80px;
+  padding:18px;
+  margin:auto;
+  border-radius:24px;
+  background:#24183D;
+  color:#C084FC;
+  border:1px solid #62449A;
+}
+
+h1 {
+  font-size:24px;
+  margin:22px 0 12px;
+}
+
+.description {
+  color:#B4B4C4;
+  font-size:14px;
+  line-height:1.7;
+}
+
+form {
+  text-align:left;
+  margin-top:28px;
+}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+input {
+  width:100%;
+  padding:15px;
+  border-radius:14px;
+  border:1px solid #383047;
+  background:#171522;
+  color:white;
+  font-size:16px;
+}
+
+input:focus {
+  outline:2px solid #8B5CF6;
+}
+
+.privacy-card {
+  padding:16px;
+  border:1px solid #383047;
+  border-radius:16px;
+  background:#151320;
+  margin:20px 0;
+}
+
+.privacy-card h3 {
+  font-size:15px;
+  color:#C084FC;
+  margin:0 0 14px;
+}
+
+.privacy-card p {
+  font-size:13px;
+  color:#C4C4D0;
+}
+
+.privacy-card p::before {
+  content:"✓";
+  color:#22C55E;
+  margin-right:10px;
+}
+
+button {
+  width:100%;
+  border:0;
+  border-radius:15px;
+  padding:16px;
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  background:linear-gradient(
+    110deg,#FF1493,#8B5CF6,#00BFFF
+  );
+}
+
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+#consentStatus {
+  text-align:center;
+  color:#A1A1AA;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.back-link {
+  display:inline-block;
+  color:#C084FC;
+  text-decoration:none;
+  margin-top:14px;
+  font-size:14px;
+}
+
+footer {
+  color:#777787;
+  font-size:11px;
+  margin-top:30px;
+}

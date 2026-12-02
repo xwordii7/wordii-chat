@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080A14">
+
+<title>Verify OTP | Wordii Chat</title>
+
+<link rel="stylesheet" href="../../css/auth.css">
+<link rel="stylesheet" href="../../css/recovery.css">
+<link rel="stylesheet" href="../../css/recovery-otp.css">
+
+<link rel="stylesheet" href="/css/android-safe-area.css">
+</head>
+
+<body>
+<main class="auth-screen">
+
+<a class="back" href="forgot-password.html">
+← Back
+</a>
+
+<header class="auth-brand">
+<img src="../../assets/logo/wordii-logo.png"
+alt="Wordii Chat">
+<p>WORDII CHAT</p>
+</header>
+
+<h1>Verify your email</h1>
+
+<p class="subtitle">
+Enter your 6-digit recovery code.
+</p>
+
+<form id="otpForm">
+
+<div class="otp-inputs" id="otpInputs"></div>
+
+<p id="otpMessage" role="status"
+aria-live="polite">
+OTP recovery is currently unavailable.
+</p>
+
+<button class="primary" id="verifyOTP"
+type="submit" disabled>
+Verify OTP
+</button>
+
+<button id="resendOTP" type="button" disabled>
+Resend code
+</button>
+
+</form>
+
+<a class="secondary" href="forgot-password.html">
+Change recovery method
+</a>
+
+</main>
+
+<script type="module"
+src="../../js/auth/recovery-otp-ui.js?v=629">
+</script>
+
+</body>
+</html>

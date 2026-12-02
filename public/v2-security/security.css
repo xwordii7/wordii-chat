@@ -1,0 +1,46 @@
+.wd-security-dialog {
+  width: min(90%, 420px);
+  box-sizing: border-box;
+  background: #151222;
+  color: white;
+  border: 1px solid #8155cf;
+  border-radius: 22px;
+  padding: 24px;
+}
+.wd-security-dialog::backdrop {
+  background: #000a;
+}
+.wd-security-dialog form {
+  display: grid;
+  gap: 12px;
+}
+.wd-security-dialog input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #51456c;
+  background: #211b32;
+  color: white;
+  border-radius: 12px;
+}
+.wd-security-dialog button {
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(120deg,#ec4899,#7048e8);
+}
+
+.wd-security-option {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 12px;
+  padding: 16px;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #8155cf;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}

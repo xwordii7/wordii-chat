@@ -1,0 +1,38 @@
+
+#app .top,
+#chat .chat-top {
+ background:linear-gradient(
+  115deg,#171023,#26163e,#14234a
+ );
+ color:#fff;
+}
+
+#app .bottom {
+ background:#12101d;
+ border-top:1px solid #ffffff14;
+ color:#fff;
+}
+
+#app #chatList .row {
+ border-radius:16px;
+ margin:5px 8px;
+ padding:12px;
+}
+
+#chat .msg.mine {
+ background:linear-gradient(
+  135deg,#b21c8b,#6538c9
+ );
+ color:#fff;
+}
+
+#chat .msg.theirs {
+ background:#242033;
+ color:#fff;
+}
+
+#chat .wd-reply-quote {
+ border-left:3px solid #ff72c8;
+ border-radius:6px;
+ background:#ffffff12;
+}

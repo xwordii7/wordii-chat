@@ -1,0 +1,66 @@
+.verification-card {
+  background:#151320;
+  border:1px solid #383047;
+  border-radius:18px;
+  padding:18px;
+  margin-top:24px;
+  text-align:left;
+}
+
+.verification-card h3 {
+  margin:0 0 16px;
+  font-size:16px;
+  color:#C084FC;
+}
+
+.verification-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #30243F;
+  font-size:13px;
+}
+
+.verification-row:last-child {
+  border-bottom:0;
+}
+
+.verification-row span:last-child {
+  color:#FBBF24;
+  font-size:12px;
+}
+
+.agreement {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px;
+  margin-bottom:12px;
+  background:#171522;
+  border-radius:12px;
+  line-height:1.6;
+  color:#D4D4D8;
+}
+
+.agreement input {
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+  accent-color:#8B5CF6;
+}
+
+.secondary-button {
+  margin-top:12px;
+  background:transparent;
+  border:1px solid #EF4444;
+  color:#F87171;
+}
+
+#approvalStatus {
+  color:#A1A1AA;
+  font-size:12px;
+  text-align:center;
+  line-height:1.6;
+}

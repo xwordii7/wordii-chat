@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <meta name="referrer" content="no-referrer">
+
+  <meta name="theme-color" content="#080A14">
+
+  <title>Guardian Approval | Wordii Chat</title>
+
+  <link rel="stylesheet"
+    href="../../css/guardian-consent.css">
+
+  <link rel="stylesheet"
+    href="../../css/guardian-approval.css?v=816">
+
+<link rel="stylesheet" href="/css/android-safe-area.css">
+</head>
+
+<body>
+
+<main class="consent-card">
+
+  <img class="brand-logo"
+    src="../../assets/logo/wordii-logo.png"
+    alt="Wordii Chat">
+
+  <div class="brand">Wordii Chat</div>
+
+  <h1>Guardian Consent Review</h1>
+
+  <p class="description">
+    Review the account safety information
+    before providing your consent.
+  </p>
+
+  <section class="verification-card">
+
+    <h3>Verification status</h3>
+
+    <div class="verification-row">
+      <span>Guardian identity</span>
+      <span>Pending</span>
+    </div>
+
+    <div class="verification-row">
+      <span>Adult age verification</span>
+      <span>Pending</span>
+    </div>
+
+    <div class="verification-row">
+      <span>Guardian relationship</span>
+      <span>Pending</span>
+    </div>
+
+  </section>
+
+  <section class="privacy-card">
+
+    <h3>Planned teen account protections</h3>
+
+    <p>Private profile</p>
+    <p>Restricted unknown messages</p>
+    <p>Restricted unknown calls</p>
+    <p>No personalized advertising</p>
+    <p>Protected personal information</p>
+
+  </section>
+
+  <form id="approvalForm">
+
+    <label class="agreement">
+
+      <input type="checkbox"
+        id="acceptGuardianTerms" disabled>
+
+      <span>
+        I have reviewed the applicable Terms
+        and Privacy Policy.
+      </span>
+
+    </label>
+
+    <label class="agreement">
+
+      <input type="checkbox"
+        id="acceptGuardianConsent" disabled>
+
+      <span>
+        I voluntarily provide consent as
+        the verified parent or legal guardian.
+      </span>
+
+    </label>
+
+    <button id="approveConsent"
+      type="submit" disabled>
+      Approve consent
+    </button>
+
+    <button id="rejectConsent"
+      class="secondary-button"
+      type="button" disabled>
+      Decline consent
+    </button>
+
+    <p id="approvalStatus" role="status">
+      Independent verification is unavailable.
+    </p>
+
+  </form>
+
+  <a class="back-link" href="./login.html">
+    Return to login
+  </a>
+
+  <footer>
+    Wordii Chat • Guardian Safety
+  </footer>
+
+</main>
+
+<script type="module"
+ src="../../js/safety/guardian-approval.js?v=816">
+</script>
+
+</body>
+</html>

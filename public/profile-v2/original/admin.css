@@ -1,0 +1,26 @@
+body[data-verified-role="admin"] {
+  background:#070709;
+}
+
+body[data-verified-role="admin"] .profile-cover {
+  background:linear-gradient(
+    125deg,#08080C,#3C101C,#970D29
+  );
+}
+
+body[data-verified-role="admin"] #avatar {
+  outline-color:#FF2945;
+  box-shadow:0 0 22px #FF294566;
+}
+
+body[data-verified-role="admin"] .profile-action {
+  background:linear-gradient(
+    120deg,#A50E29,#4A101B
+  );
+}
+
+body[data-verified-role="admin"]
+.profile-tabs button.active {
+  color:#FF496C;
+  border-color:#FF2945;
+}

@@ -1,0 +1,24 @@
+.profile-contact-actions {
+  display:flex;
+  gap:10px;
+  padding:12px;
+}
+
+.profile-contact-actions button {
+  flex:1;
+  border:1px solid #8B5CF655;
+  background:#8B5CF6;
+  color:white;
+  border-radius:12px;
+  padding:12px;
+  font-weight:600;
+}
+
+.profile-contact-actions button:nth-child(2) {
+  background:#201A35;
+  color:#C6B4FF;
+}
+
+.profile-contact-actions button:disabled {
+  opacity:.5;
+}

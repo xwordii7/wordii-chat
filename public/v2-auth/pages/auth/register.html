@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080A14">
+<title>Create Account | Wordii Chat</title>
+<link rel="stylesheet" href="../../css/auth.css">
+<link rel="stylesheet" href="/css/android-safe-area.css">
+</head>
+<body>
+
+<main class="auth-screen">
+
+<div class="registration-top">
+<button id="back" type="button">←</button>
+<span id="stepCount">Step 1 of 6</span>
+</div>
+
+<div class="progress-track">
+<div id="progressBar"></div>
+</div>
+
+<header class="auth-brand">
+<img src="../../assets/logo/wordii-logo.png" alt="Wordii Chat">
+<p>WORDII CHAT</p>
+</header>
+
+<form id="registerForm">
+
+<section class="reg-step">
+<h1>Choose a username</h1>
+<p class="subtitle">Create your unique Wordii identity.</p>
+
+<label for="username">Username</label>
+<div class="username-box">
+<span>@</span>
+<input id="username" type="text"
+placeholder="username"
+minlength="3" maxlength="24"
+autocomplete="username"
+autocapitalize="none"
+spellcheck="false" required>
+</div>
+
+<p class="field-note">
+Use letters, numbers, underscores or dots.
+No automatic numbers will be added.
+</p>
+</section>
+
+<section class="reg-step" hidden>
+<h1>What's your name?</h1>
+<p class="subtitle">Enter your display name.</p>
+
+<label for="firstName">First name</label>
+<input id="firstName" maxlength="40"
+autocomplete="given-name" required>
+
+<label for="surname">Surname (optional)</label>
+<input id="surname" maxlength="40"
+autocomplete="family-name">
+</section>
+
+<section class="reg-step" hidden>
+<h1>Tell us about yourself</h1>
+<p class="subtitle">Help us provide an age-appropriate experience.</p>
+
+<label for="dob">Date of birth</label>
+<input id="dob" type="date" required>
+
+<p class="field-note">
+Your birthday will not be displayed publicly.
+</p>
+
+<label for="gender">Gender (optional)</label>
+<select id="gender">
+<option value="">Prefer not to say</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select>
+
+<p class="field-note">
+Your gender is private by default.
+</p>
+</section>
+
+<section class="reg-step" hidden>
+<h1>Create a password</h1>
+<p class="subtitle">Keep your account secure.</p>
+
+<label for="password">Password</label>
+<div class="password-box">
+<input id="password" type="password"
+minlength="8"
+autocomplete="new-password" required>
+<button id="togglePassword" type="button">Show</button>
+</div>
+
+<label for="confirmPassword">Confirm password</label>
+<input id="confirmPassword" type="password"
+autocomplete="new-password" required>
+
+<p class="field-note">Use at least 8 characters.</p>
+</section>
+
+<section class="reg-step" hidden>
+<h1>Add your Gmail</h1>
+<p class="subtitle">Secure your account with email verification.</p>
+
+<label for="email">Gmail address</label>
+<input id="email" type="email"
+placeholder="example@gmail.com"
+autocomplete="email" required>
+    <div class="consent-section">
+      <label class="consent-row">
+        <input type="checkbox" id="acceptedTerms">
+        <span>I accept the Terms of Service.</span>
+      </label>
+
+      <label class="consent-row">
+        <input type="checkbox" id="acceptedPrivacy">
+        <span>I acknowledge the Privacy Policy.</span>
+      </label>
+
+      <p class="field-note">
+        Registration is unavailable until the legal
+        documents and consent system are ready.
+      </p>
+    </div>
+
+
+<div class="legal-note">
+Registration will require acceptance of the
+Privacy Policy and Terms of Service.
+</div>
+</section>
+
+<section class="reg-step" hidden>
+<div class="verification-icon">✉</div>
+<h1>Verify your Gmail</h1>
+<p class="subtitle">Enter your 6-digit verification code.</p>
+
+<label for="otp">Verification code</label>
+<input id="otp" class="otp-input"
+type="text" inputmode="numeric"
+autocomplete="one-time-code"
+maxlength="6" placeholder="000000">
+
+<button id="resend" type="button"
+class="text-button">Resend code</button>
+
+<p class="field-note">Never share your verification code.</p>
+</section>
+
+<p id="message" role="status" aria-live="polite" hidden></p>
+
+<button id="next" class="primary" type="submit">Next</button>
+
+</form>
+
+<div class="separator">ALREADY A MEMBER?</div>
+<a class="secondary" href="login.html">Log in</a>
+
+<footer>Wordii Chat · Secure registration</footer>
+
+</main>
+
+<script type="module" src="../../js/auth/register.js"></script>
+<script type="module" src="../../js/auth/username-ui.js"></script>
+
+<div id="wordiiLegalLinks"
+style="text-align:center;padding:16px;font-size:12px">
+<a href="/legal/v2/terms.html"
+target="_blank" rel="noopener"
+style="color:#b79aff">Terms of Service</a>
+&nbsp; • &nbsp;
+<a href="/legal/v2/privacy.html"
+target="_blank" rel="noopener"
+style="color:#b79aff">Privacy Policy</a>
+<p>
+<a href="/legal/v2/child-safety.html"
+target="_blank" rel="noopener"
+style="color:#b79aff">Child Safety Standards</a>
+</p>
+<p style="color:#999">Pending legal approval</p>
+</div>
+</body>
+</html>

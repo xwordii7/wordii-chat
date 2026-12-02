@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080A14">
+
+<title>Link Mobile | Wordii Chat</title>
+
+<link rel="stylesheet" href="../../css/auth.css">
+<link rel="stylesheet" href="../../css/link-phone.css">
+
+<link rel="stylesheet" href="../../css/recovery-otp.css">
+<link rel="stylesheet" href="/css/android-safe-area.css">
+</head>
+
+<body>
+<main class="auth-screen">
+
+<a class="back" href="../settings/index.html">
+← Account & Security
+</a>
+
+<header class="auth-brand">
+<img src="../../assets/logo/wordii-logo.png"
+alt="Wordii Chat">
+<p>WORDII CHAT</p>
+</header>
+
+<h1>Link mobile number</h1>
+
+<p class="subtitle">
+Add another layer of account protection.
+</p>
+
+<div class="phone-status">
+
+<span>Mobile number status</span>
+
+<strong id="linkedPhone">
+Checking account...
+</strong>
+
+</div>
+
+<form id="phoneLinkForm">
+
+<label for="mobile">Mobile number</label>
+
+<input id="mobile"
+type="tel"
+placeholder="+91 Enter mobile number"
+autocomplete="tel"
+maxlength="20" required disabled>
+
+<label for="currentPassword">
+Current password
+</label>
+
+<div class="password-box">
+
+<input id="currentPassword"
+type="password"
+autocomplete="current-password"
+placeholder="Enter current password"
+required disabled>
+
+<button id="togglePassword"
+type="button" disabled>Show</button>
+
+</div>
+
+<div id="phoneRecaptcha"></div>
+
+<p id="phoneMessage"
+role="status"
+aria-live="polite"></p>
+
+<button id="sendPhoneOTP"
+class="primary"
+type="submit" disabled>
+Send verification code
+</button>
+
+</form>
+
+<section id="mobileOTPPanel" hidden>
+
+<h2>Verify mobile number</h2>
+
+<p class="subtitle">
+Enter the verification code sent to your mobile.
+</p>
+
+<div id="mobileOTPInputs"
+class="otp-inputs"></div>
+
+<button id="confirmMobileOTP"
+class="primary" type="button" disabled>
+Verify mobile number
+</button>
+
+<button id="resendMobileOTP"
+class="secondary" type="button" disabled>
+Resend code
+</button>
+
+<p id="mobileOTPStatus"
+role="status" aria-live="polite"></p>
+
+</section>
+
+
+<div class="phone-privacy">
+Your mobile number will not be displayed
+on your public profile.
+</div>
+
+<a class="secondary"
+href="../settings/index.html">
+Back to settings
+</a>
+
+</main>
+
+<script type="module"
+src="../../js/auth/link-phone-ui.js?v=526">
+</script>
+
+</body>
+</html>

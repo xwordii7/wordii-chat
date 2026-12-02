@@ -1,0 +1,68 @@
+.recovery-methods {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin:24px 0;
+}
+
+.method-card {
+  width:100%;
+  padding:20px;
+  background:#14131E;
+  border:1px solid #30263E;
+  border-radius:16px;
+  color:#FFFFFF;
+  text-align:left;
+  cursor:pointer;
+  transition:background .2s,border-color .2s;
+}
+
+.method-card.selected {
+  background:#251938;
+  border-color:#A855F7;
+  box-shadow:0 0 12px #8B5CF622;
+}
+
+.method-card strong {
+  display:block;
+  font-size:16px;
+  margin-bottom:7px;
+}
+
+.method-card span {
+  display:block;
+  font-size:12px;
+  color:#B8A9D0;
+}
+
+#recoveryIdentity {
+  width:100%;
+  box-sizing:border-box;
+}
+
+#recoveryMessage {
+  color:#C4B5FD;
+  font-size:13px;
+  line-height:1.6;
+  margin:16px 0;
+}
+
+#recoverySubmit:disabled {
+  opacity:.45;
+}
+
+#emailLinkMethod {
+  display:block;
+  margin:20px auto;
+  background:transparent;
+  border:0;
+  color:#C084FC;
+}
+
+.recovery-footer {
+  color:#81758F;
+  font-size:11px;
+  line-height:1.8;
+  text-align:center;
+  margin-top:30px;
+}
