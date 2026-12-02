@@ -1,4 +1,4 @@
-name: Original Services Read Only Audit
+name: Phase 1 Mail Service Test
 
 on:
   workflow_dispatch:
@@ -7,47 +7,30 @@ permissions:
   contents: read
 
 jobs:
-  audit:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
 
     steps:
-      - name: Firebase project check
-        env:
-          SA: ${{ secrets.FIREBASE_OTP_SERVICE_ACCOUNT }}
-        run: |
-          python3 - <<'PY'
-          import os,json
-          d=json.loads(os.environ["SA"])
-          print("FIREBASE_PROJECT:",d.get("project_id"))
-          print("PROJECT_MATCH:",d.get("project_id")=="wordii-chat")
-          print("KEY_PRESENT:",bool(d.get("private_key")))
-          PY
-
-      - name: Cloudflare database check
-        env:
-          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          curl -fsS \
-            -H "Authorization: Bearer $TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/d1/database" |
-            jq '{success,databases:[.result[]|{name,uuid}]}'
-
-      - name: Brevo access check
+      - name: Check transactional email access
         env:
           KEY: ${{ secrets.BREVO_API_KEY }}
         run: |
-          CODE=$(curl -sS -o /tmp/brevo.json \
-            -w '%{http_code}' \
-            -H "api-key: $KEY" \
-            https://api.brevo.com/v3/account)
+          for endpoint in smtp/templates smtp/statistics/aggregatedReport
+          do
+            CODE=$(curl -sS \
+              -o /tmp/result.json \
+              -w '%{http_code}' \
+              -H "api-key: $KEY" \
+              "https://api.brevo.com/v3/$endpoint")
 
-          echo "BREVO_HTTP: $CODE"
+            echo "ENDPOINT: $endpoint"
+            echo "HTTP_STATUS: $CODE"
 
-          if [ "$CODE" = "200" ]; then
-            echo "BREVO_CONNECTION: PASS"
-          else
-            echo "BREVO_CONNECTION: BLOCKED"
-            jq -r '.code // "unknown"' /tmp/brevo.json
-          fi
+            if [ "$CODE" = "200" ]; then
+              echo "RESULT: PASS"
+            else
+              echo "RESULT: BLOCKED"
+              jq -r '.code // "unknown"' /tmp/result.json
+            fi
+          done
