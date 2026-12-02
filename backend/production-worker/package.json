@@ -1,0 +1,17 @@
+{
+  "name": "wordii-email-otp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  },
+  "dependencies": {
+    "jose": "^6.2.18"
+  }
+}

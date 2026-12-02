@@ -1,0 +1,40 @@
+name: Wordii Production Worker Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend/production-worker
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Automated tests
+        run: npm test
+
+      - name: Validate Worker build
+        run: |
+          npx wrangler deploy \
+            --config wrangler.production.toml \
+            --dry-run \
+            --outdir dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wordii-Production-Worker
+          path: backend/production-worker/dist

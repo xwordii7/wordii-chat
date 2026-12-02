@@ -1,0 +1,11 @@
+name = "wordii-chat-production-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+FIREBASE_PROJECT_ID = "wordii-chat"
+ACCOUNT_ACCESS_ENABLED = "false"
+REGISTRATION_ENABLED = "false"
+OTP_ENABLED = "false"
+MESSAGING_ENABLED = "false"
