@@ -1,4 +1,4 @@
-name: Phase 1 Mail Service Test
+name: Phase 1 Firebase Verification
 
 on:
   workflow_dispatch:
@@ -7,30 +7,49 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
-      - name: Check transactional email access
+      - name: Install Google authentication library
+        run: pip install google-auth requests
+
+      - name: Verify Firebase access
         env:
-          KEY: ${{ secrets.BREVO_API_KEY }}
+          SA: ${{ secrets.FIREBASE_OTP_SERVICE_ACCOUNT }}
         run: |
-          for endpoint in smtp/templates smtp/statistics/aggregatedReport
-          do
-            CODE=$(curl -sS \
-              -o /tmp/result.json \
-              -w '%{http_code}' \
-              -H "api-key: $KEY" \
-              "https://api.brevo.com/v3/$endpoint")
+          python3 - <<'PY'
+          import os,json,requests
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
 
-            echo "ENDPOINT: $endpoint"
-            echo "HTTP_STATUS: $CODE"
+          info=json.loads(os.environ["SA"])
+          assert info["project_id"]=="wordii-chat"
 
-            if [ "$CODE" = "200" ]; then
-              echo "RESULT: PASS"
-            else
-              echo "RESULT: BLOCKED"
-              jq -r '.code // "unknown"' /tmp/result.json
-            fi
-          done
+          credentials=service_account.Credentials.from_service_account_info(
+              info,
+              scopes=["https://www.googleapis.com/auth/datastore"]
+          )
+
+          credentials.refresh(Request())
+
+          print("PASS: Google access token generated")
+
+          url="https://firestore.googleapis.com/v1/projects/wordii-chat/databases/(default)/documents/users?pageSize=1"
+
+          r=requests.get(
+              url,
+              headers={"Authorization":"Bearer "+credentials.token},
+              timeout=20
+          )
+
+          print("FIRESTORE_HTTP:",r.status_code)
+
+          if r.status_code==200:
+              print("PASS: Live Firestore read permission")
+          else:
+              print("BLOCKED: Firestore permission")
+              raise SystemExit(1)
+
+          PY
